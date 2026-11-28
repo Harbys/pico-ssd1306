@@ -36,13 +36,15 @@ namespace pico_ssd1306 {
 
         for (uint8_t x = 0; x < font_width; x++) {
             for (uint8_t y = 0; y < font_height; y++) {
-                if (font[seek] >> b_seek & 0b00000001) {
+                bool pixel_on = (font[seek] >> b_seek) & 0b00000001;
+                if (pixel_on || mode == WriteMode::SET) {
+                    WriteMode pixel_mode = pixel_on ? mode : WriteMode::SUBTRACT;
                     switch (rotation) {
                         case Rotation::deg0:
-                            ssd1306->setPixel(x + anchor_x, y + anchor_y, mode);
+                            ssd1306->setPixel(x + anchor_x, y + anchor_y, pixel_mode);
                             break;
                         case Rotation::deg90:
-                            ssd1306->setPixel(-y + anchor_x + font_height, x + anchor_y, mode);
+                            ssd1306->setPixel(-y + anchor_x + font_height, x + anchor_y, pixel_mode);
                             break;
                     }
                 }

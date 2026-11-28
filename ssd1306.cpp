@@ -96,6 +96,9 @@ namespace pico_ssd1306 {
             this->frameBuffer.byteAND(x + (y / 8) * this->width, ~byte);
         } else if (mode == WriteMode::INVERT) {
             this->frameBuffer.byteXOR(x + (y / 8) * this->width, byte);
+        } else {
+            // WriteMode::SET -> explicitly set the bit ON (same as ADD for 1-bit monochrome)
+            this->frameBuffer.byteOR(x + (y / 8) * this->width, byte);
         }
 
 
