@@ -55,6 +55,8 @@ namespace pico_ssd1306 {
         SUBTRACT = 1,
         /// inverts pixel, so 1->0 or 0->1
         INVERT = 2,
+
+        SET = 3,
     };
 
     /// \class SSD1306 ssd1306.h "pico-ssd1306/ssd1306.h"
